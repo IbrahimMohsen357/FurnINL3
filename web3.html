@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login & Sign Up</title>
+    <link rel="stylesheet" href="css/web3.css" />
+
+    <!-- Font Awesome Corrected -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="form-container">
+        <!-- Login Form -->
+        <div class="form-content active" id="loginForm">
+          <h2>Welcome Back!</h2>
+          <input type="text" placeholder="Email or Username" id="loginEmail" />
+          <input type="password" placeholder="Password" id="loginPassword" />
+          <button class="form-btn" onclick="handleLogin()">Login</button>
+
+          <div class="social-login">
+            <span>Or login with</span>
+            <div class="social-logos">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-google"></i></a>
+              <a href="#"><i class="fa-brands fa-microsoft"></i></a>
+            </div>
+          </div>
+
+          <div class="switch-text">
+            Don't have an account?
+            <span class="switch-link" onclick="switchToSignup()"
+              >Sign up here</span
+            >
+          </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="form-content" id="signupForm">
+          <h2>Create Your Account</h2>
+          <form onsubmit="return validateSignUp(event)">
+            <input
+              type="text"
+              id="firstName"
+              placeholder="First Name"
+              required
+            />
+            <input type="text" id="lastName" placeholder="Last Name" required />
+            <input type="text" id="phone" placeholder="Phone Number" required />
+            <input type="email" id="email" placeholder="Email" required />
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              required
+            />
+            <input type="text" id="address" placeholder="Address" required />
+            <button type="submit" class="form-btn">Create Account</button>
+          </form>
+
+          <div class="switch-text">
+            Already have an account?
+            <span class="switch-link" onclick="switchToLogin()"
+              >Login here</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-buttons">
+        <button class="tab-btn active" id="loginTab" onclick="switchToLogin()">
+          Login
+        </button>
+        <button class="tab-btn" id="signupTab" onclick="switchToSignup()">
+          Sign Up
+        </button>
+      </div>
+    </div>
+
+    <script src="js/web3.js"></script>
+  </body>
+</html>

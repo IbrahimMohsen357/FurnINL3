@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>furnINL</title>
+    <!-- Google Fonts: Poppins and Nunito Sans -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito+Sans:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/feature-bar.css" />
+    <link rel="stylesheet" href="css/user-dropdown.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/about-section.css" />
+    <link rel="stylesheet" href="css/contact-section.css" />
+    <link rel="stylesheet" href="css/clients-section.css" />
+    <link rel="stylesheet" href="css/catigories.css" />
+    <link rel="stylesheet" href="css/web1.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="navbar-container">
+        <!-- Logo and Title -->
+        <div class="navbar-logo-title">
+          <div class="navbar-logo">
+            <img
+              src="images/logo.png"
+              alt="FurnINL Logo"
+              style="width: 100%; height: 100%; object-fit: contain"
+              onerror="this.style.display='none'; this.parentElement.innerHTML='F';"
+            />
+          </div>
+          <span class="navbar-title">FurnINL●</span>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="navbar-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li class="dropdown">
+            <a href="#categories" class="dropbtn">Categories</a>
+            <div class="dropdown-content">
+              <a href="Chairs.html">Chairs</a>
+              <a href="Tabels.html">Tables</a>
+              <a href="Sofas.html">Sofas</a>
+              <a href="#offers">Best Offers</a>
+            </div>
+          </li>
+          <li><a href="#clients">Clients</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Search and Icons -->
+        <div class="navbar-actions">
+          <div class="navbar-search-wrapper">
+            <input
+              type="text"
+              placeholder="Search furniture..."
+              class="navbar-search"
+            />
+            <span class="search-icon-inside"><i class="fa fa-search"></i></span>
+          </div>
+          <button
+            class="icon-btn cart-btn"
+            aria-label="Cart"
+            onclick="window.location.href='cart.html'"
+          >
+            <i class="fa fa-shopping-cart"></i>
+            <span class="cart-counter">0</span>
+          </button>
+          <button
+            class="icon-btn favorites-btn"
+            aria-label="Favorites"
+            onclick="window.location.href='favorites.html'"
+          >
+            <i class="fa fa-heart"></i>
+          </button>
+          <button class="icon-btn user-btn" aria-label="User" id="userMenuBtn">
+            <i class="fa fa-user"></i>
+          </button>
+          <div class="user-dropdown" id="userDropdown" style="display: none">
+            <a href="web3.html">Login / Sign Up</a>
+            <a href="#account">My Account</a>
+            <a href="#logout">Log out</a>
+          </div>
+          <button
+            class="icon-btn theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle Theme"
+          >
+            <i class="fa fa-moon"></i>
+            <i class="fa fa-sun"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SLIDER SECTION -->
+    <section class="hero-slider">
+      <div class="slider-wrapper">
+        <div class="slider-track">
+          <div
+            class="slide"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1920&h=1080&fit=crop');
+            "
+          >
+            <div class="slide-content">
+              <h1>
+                Contrary to popular belief,<br />
+                Lorem Ipsum is not simply
+              </h1>
+              <div class="sale-info">
+                <span class="sale-text">SALE UP TO</span>
+                <span class="discount">80% OFF</span>
+              </div>
+              <a href="#shop" class="shop-btn">
+                Shop Now <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="slide"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920&h=1080&fit=crop');
+            "
+          >
+            <div class="slide-content">
+              <h1>
+                Contrary to popular belief,<br />
+                Lorem Ipsum is not simply
+              </h1>
+              <div class="sale-info">
+                <span class="sale-text">Special Offer</span>
+                <span class="discount">60% OFF</span>
+              </div>
+              <a href="#shop" class="shop-btn">
+                Explore <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="slide"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1920&h=1080&fit=crop');
+            "
+          >
+            <div class="slide-content">
+              <h1>
+                Contrary to popular belief,<br />
+                Lorem Ipsum is not simply
+              </h1>
+              <div class="sale-info">
+                <span class="sale-text">Limited Time</span>
+                <span class="discount">50% OFF</span>
+              </div>
+              <a href="#shop" class="shop-btn">
+                Discover <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="slider-nav prev" aria-label="Previous Slide">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="slider-nav next" aria-label="Next Slide">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <div class="slider-dots"></div>
+    </section>
+
+    <!-- FEATURE BAR SECTION -->
+    <div class="feature-bar">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fa fa-truck"></i></div>
+        <div class="feature-text">
+          <div class="feature-title">Free Shipping</div>
+          <div class="feature-desc">Lorem ipsum dolor sit amet.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fa fa-lock"></i></div>
+        <div class="feature-text">
+          <div class="feature-title">100% Secure Payment</div>
+          <div class="feature-desc">Lorem ipsum dolor sit amet.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fa fa-headset"></i></div>
+        <div class="feature-text">
+          <div class="feature-title">Great Support 24x7</div>
+          <div class="feature-desc">Lorem ipsum dolor sit amet.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fa fa-box"></i></div>
+        <div class="feature-text">
+          <div class="feature-title">Money - Returns</div>
+          <div class="feature-desc">Lorem ipsum dolor sit amet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section
+      class="about-section"
+      id="about"
+      style="
+        background: url('images/background.jpg') center center/cover no-repeat
+          fixed;
+      "
+    >
+      <div class="about-content">
+        <div class="about-info">
+          <span class="about-label" data-aos="fade-right" data-aos-delay="0"
+            >About Us</span
+          >
+          <div
+            class="about-info-text"
+            data-aos="fade-right"
+            data-aos-delay="100"
+          >
+            <h3>3 Simple Steps to Finding Your Perfect Furniture</h3>
+            <p>
+              The of your kitchen varies from one layout to another. The shape
+              of the kitchen also determines the and space for cabinets,
+              countertops, and accessories.
+            </p>
+          </div>
+        </div>
+        <div class="about-steps">
+          <div class="about-step-card" data-aos="fade-up" data-aos-delay="200">
+            <span class="step-number">01</span>
+            <h3>Browse Our Collection</h3>
+            <p>
+              Explore our wide variety of premium furniture pieces. We offer a
+              range of styles to fit any home.
+            </p>
+            <a href="#" class="learn-more-btn"
+              ><span>LEARN MORE</span> <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+          <!-- Repeat for other steps -->
+          <div class="about-step-card" data-aos="fade-up" data-aos-delay="300">
+            <span class="step-number">02</span>
+            <h3>Personalized Recommendations</h3>
+            <p>
+              Not sure what fits your space? Our expert team provides
+              personalized recommendations.
+            </p>
+            <a href="#" class="learn-more-btn"
+              ><span>LEARN MORE</span> <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+
+          <div class="about-step-card" data-aos="fade-up" data-aos-delay="400">
+            <span class="step-number">03</span>
+            <h3>Delivery and Setup</h3>
+            <p>
+              Once you've selected your pieces, we’ll arrange a seamless
+              delivery and setup process.
+            </p>
+            <a href="#" class="learn-more-btn"
+              ><span>LEARN MORE</span> <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS SECTION -->
+    <section class="clients-section" id="clients">
+      <div class="clients-header">
+        <span class="clients-label" data-aos="fade-up" data-aos-delay="100"
+          >OUR CLIENTS</span
+        >
+        <h2 data-aos="fade-up" data-aos-delay="200">
+          Hear What Our Delighted Clients Have to Say
+        </h2>
+      </div>
+      <div class="clients-slider-row" data-aos="fade-in" data-aos-delay="200">
+        <button
+          class="clients-arrow left"
+          id="clientsArrowLeft"
+          aria-label="Scroll Left"
+        >
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="clients-list" id="clientsSlider">
+          <div class="client-main-card">
+            <div class="client-img-rect">
+              <img
+                src="https://randomuser.me/api/portraits/women/44.jpg"
+                alt="Client Photo"
+              />
+              <span class="quote-circle"
+                ><i class="fas fa-quote-left"></i
+              ></span>
+            </div>
+            <div class="client-info">
+              <div class="client-title">Awesome Experience.</div>
+              <div class="client-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span class="rating-value">4.5</span>
+              </div>
+              <div class="client-text">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+                enim ad minim veniam.
+              </div>
+              <div class="client-meta">
+                <span class="client-name">Emma Watson</span>
+                <span class="client-role">Happy Customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="client-main-card">
+            <div class="client-img-rect">
+              <img src="images/men2.jpg" alt="Client Photo" />
+              <span class="quote-circle"
+                ><i class="fas fa-quote-left"></i
+              ></span>
+            </div>
+            <div class="client-info">
+              <div class="client-title">Superb Service!</div>
+              <div class="client-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span class="rating-value">4.5</span>
+              </div>
+              <div class="client-text">
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                laboris nisi ut aliquip ex ea commodo consequat.
+              </div>
+              <div class="client-meta">
+                <span class="client-name">John Doe</span>
+                <span class="client-role">Happy Customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="client-main-card">
+            <div class="client-img-rect">
+              <img src="images/woman1.jpg" alt="Client Photo" />
+              <span class="quote-circle"
+                ><i class="fas fa-quote-left"></i
+              ></span>
+            </div>
+            <div class="client-info">
+              <div class="client-title">Loved the Quality</div>
+              <div class="client-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span class="rating-value">4.5</span>
+              </div>
+              <div class="client-text">
+                Duis aute irure dolor in reprehenderit in voluptate velit esse
+                cillum dolore eu fugiat nulla pariatur.
+              </div>
+              <div class="client-meta">
+                <span class="client-name">Sophia Lee</span>
+                <span class="client-role">Happy Customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="client-main-card">
+            <div class="client-img-rect">
+              <img src="images/men2.jpg" alt="Client Photo" />
+              <span class="quote-circle"
+                ><i class="fas fa-quote-left"></i
+              ></span>
+            </div>
+            <div class="client-info">
+              <div class="client-title">Fast Delivery</div>
+              <div class="client-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span class="rating-value">4.5</span>
+              </div>
+              <div class="client-text">
+                Excepteur sint occaecat cupidatat non proident, sunt in culpa
+                qui officia deserunt mollit anim id est laborum.
+              </div>
+              <div class="client-meta">
+                <span class="client-name">Liam Smith</span>
+                <span class="client-role">Happy Customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="client-main-card">
+            <div class="client-img-rect">
+              <img src="images/woman2.jpg" alt="Client Photo" />
+              <span class="quote-circle"
+                ><i class="fas fa-quote-left"></i
+              ></span>
+            </div>
+            <div class="client-info">
+              <div class="client-title">Fast Delivery</div>
+              <div class="client-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span class="rating-value">4.5</span>
+              </div>
+              <div class="client-text">
+                Excepteur sint occaecat cupidatat non proident, sunt in culpa
+                qui officia deserunt mollit anim id est laborum.
+              </div>
+              <div class="client-meta">
+                <span class="client-name">Liam Smith</span>
+                <span class="client-role">Happy Customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="client-main-card">
+            <div class="client-img-rect">
+              <img src="images/men2.jpg" alt="Client Photo" />
+              <span class="quote-circle"
+                ><i class="fas fa-quote-left"></i
+              ></span>
+            </div>
+            <div class="client-info">
+              <div class="client-title">Fast Delivery</div>
+              <div class="client-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span class="rating-value">4.5</span>
+              </div>
+              <div class="client-text">
+                Excepteur sint occaecat cupidatat non proident, sunt in culpa
+                qui officia deserunt mollit anim id est laborum.
+              </div>
+              <div class="client-meta">
+                <span class="client-name">Liam Smith</span>
+                <span class="client-role">Happy Customer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="clients-arrow right"
+          id="clientsArrowRight"
+          aria-label="Scroll Right"
+        >
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="contact-container">
+        <div class="contact-header" data-aos="fade-up" data-aos-delay="100">
+          <h2>Contact Us</h2>
+          <p>Get in touch with us for any questions or inquiries</p>
+        </div>
+
+        <div class="contact-content">
+          <div
+            class="contact-form-container"
+            data-aos="fade-right"
+            data-aos-delay="200"
+          >
+            <form class="contact-form">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="6"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <span>Send Message</span>
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+
+          <div
+            class="contact-map-container"
+            data-aos="fade-left"
+            data-aos-delay="300"
+          >
+            <div class="map-wrapper">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.1234567890123!2d31.12345678901234!3d29.98765432109876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1458228b8b8b8b8b%3A0x8b8b8b8b8b8b8b8b!2sHelwan+University+Faculty+of+Engineering!5e0!3m2!1sen!2seg!4v1640995200000!5m2!1sen!2seg"
+                width="100%"
+                height="100%"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+              >
+              </iframe>
+            </div>
+            <div class="contact-info">
+              <div class="contact-info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <h4>Address</h4>
+                  <p>Helwan University, Faculty of Engineering, Cairo, Egypt</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <h4>Phone</h4>
+                  <p>+20 114 040 6075</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <h4>Email</h4>
+                  <p>nohashehab576@gmail.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Best Offers Section -->
+    <section class="offers-section" id="offers">
+      <div class="container">
+        <h2 class="section-title">Best Offers On Products</h2>
+        <p class="section-subtitle">
+          Discover amazing deals on our premium furniture collection
+        </p>
+
+        <div class="offers-grid">
+          <!-- Main Offer (Left side with small boxes) -->
+          <div class="offer-card main-offer">
+            <button class="expand-btn" onclick="toggleExpand('main-offer')">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="offer-content" id="main-offer">
+              <img
+                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=80&h=80&fit=crop"
+                alt="Chair & Sofa"
+                class="offer-image"
+              />
+              <div>
+                <p class="offer-discount">Up to 68% OFF</p>
+                <h4 class="offer-title">Chair & Sofa</h4>
+                <p class="offer-description">
+                  Transform your living space with our premium collection of
+                  chairs and sofas at unbeatable prices.
+                </p>
+              </div>
+            </div>
+            <!-- Small boxes inside main offer -->
+            <div class="category-grid expanded" id="main-categories">
+              <div class="category-item">
+                <img
+                  src="https://images.unsplash.com/photo-1549497538-303791108f95?w=50&h=50&fit=crop"
+                  alt="Chair"
+                />
+                <h6>Chair</h6>
+                <p class="discount-text">Up to 65% OFF</p>
+              </div>
+              <div class="category-item">
+                <img
+                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=50&h=50&fit=crop"
+                  alt="Sofa"
+                />
+                <h6>Sofa</h6>
+                <p class="discount-text">Up to 65% OFF</p>
+              </div>
+              <div class="category-item">
+                <img
+                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=50&h=50&fit=crop"
+                  alt="Sofa"
+                />
+                <h6>Sofa</h6>
+                <p class="discount-text">Up to 65% OFF</p>
+              </div>
+              <div class="category-item">
+                <img
+                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=50&h=50&fit=crop"
+                  alt="Sofa"
+                />
+                <h6>Sofa</h6>
+                <p class="discount-text">Up to 65% OFF</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Offers (Right side) -->
+          <div class="secondary-offers">
+            <div class="offer-card">
+              <button class="expand-btn" onclick="toggleExpand('offer-2')">
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="offer-content" id="offer-2">
+                <img
+                  src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=80&h=80&fit=crop"
+                  alt="Premium Chairs"
+                  class="offer-image"
+                />
+                <div>
+                  <p class="offer-discount">Up to 55% OFF</p>
+                  <h4 class="offer-title">Premium Chairs</h4>
+                  <p class="offer-description">
+                    Elevate your workspace with our ergonomic and stylish chair
+                    collection.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="offer-card">
+              <button class="expand-btn" onclick="toggleExpand('offer-3')">
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="offer-content" id="offer-3">
+                <img
+                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=80&h=80&fit=crop"
+                  alt="Luxury Sofas"
+                  class="offer-image"
+                />
+                <div>
+                  <p class="offer-discount">Up to 72% OFF</p>
+                  <h4 class="offer-title">Luxury Sofas</h4>
+                  <p class="offer-description">
+                    Experience ultimate comfort with our handcrafted luxury sofa
+                    collection.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="offer-card">
+              <button class="expand-btn" onclick="toggleExpand('offer-4')">
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="offer-content" id="offer-4">
+                <img
+                  src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=80&h=80&fit=crop"
+                  alt="Home Essentials"
+                  class="offer-image"
+                />
+                <div>
+                  <p class="offer-discount">Up to 45% OFF</p>
+                  <h4 class="offer-title">Home Essentials</h4>
+                  <p class="offer-description">
+                    Complete your home with our carefully curated furniture
+                    essentials.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== Footer Start ========== -->
+    <footer class="footer">
+      <div class="footer-container">
+        <!-- Contact Info -->
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <ul>
+            <li>
+              <i class="fas fa-map-marker-alt"></i> 123 Furniture St, Cairo,
+              Egypt
+            </li>
+            <li><i class="fas fa-phone"></i> +20 100 555 7890</li>
+            <li><i class="fas fa-envelope"></i> support@furniturex.com</li>
+          </ul>
+          <p>Follow Us:</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li>Shipping & Delivery</li>
+            <li>Returns & Refunds</li>
+            <li>FAQs</li>
+            <li>Support</li>
+          </ul>
+        </div>
+
+        <!-- About the Company -->
+        <div class="footer-section">
+          <h3>About FurnitureX</h3>
+          <ul>
+            <li>Our Story</li>
+            <li>Careers</li>
+            <li>Privacy Policy</li>
+            <li>Terms of Service</li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-section">
+          <h3>Popular Categories</h3>
+          <ul>
+            <li>Sofas</li>
+            <li>Chairs</li>
+            <li>Tables</li>
+            <li>Lighting</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        <p>
+          © 2025 <span class="highlight">FurnINL</span>. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+    <!-- ========== Footer End ========== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/contact_us.js"></script>
+    <script src="js/clients-slider.js"></script>
+    <script src="js/catigories4.js"></script>
+    <script src="js/web1.js"></script>
+    <script src="js/web3.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/cart.js"></script>
+  </body>
+</html>

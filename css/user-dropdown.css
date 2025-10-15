@@ -1,0 +1,53 @@
+/* User Dropdown Styles */
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 100px;
+  min-width: 170px;
+  max-width: 190px;
+  background: linear-gradient(135deg, #fffbe6 60%, #e8ddd4 100%);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(101, 67, 33, 0.13);
+  padding: 1px 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  border: 1.5px solid #e3eaff;
+  animation: dropdownSlide 0.25s cubic-bezier(.4,0,.2,1);
+}
+.user-dropdown a {
+  color: #7a5a3a;
+  text-decoration: none;
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(.4,0,.2,1);
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  text-transform: capitalize;
+  border-left: 3px solid transparent;
+  border-radius: 0 8px 8px 0;
+  padding: 12px 18px;
+}
+.user-dropdown a.active,
+.user-dropdown a:hover {
+  background: #f5deb3;
+  color: #b97a2a;
+  border-left: 3px solid #b97a2a;
+  font-weight: 600;
+}
+body.dark .user-dropdown {
+  background: linear-gradient(135deg, #3a2a1a 0%, #2d1a0b 100%);
+  border: 1.5px solid #463727;
+  box-shadow: 0 4px 24px rgba(42,33,23,0.18);
+}
+body.dark .user-dropdown a {
+  color: #f5deb3 !important;
+}
+body.dark .user-dropdown a.active,
+body.dark .user-dropdown a:hover {
+  background: #463727;
+  color: #e6b86a !important;
+  border-left: 3px solid #e6b86a;
+} 

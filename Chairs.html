@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chairs - furnINL</title>
+    <!-- Google Fonts: Poppins and Nunito Sans -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito+Sans:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/feature-bar.css" />
+    <link rel="stylesheet" href="css/user-dropdown.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/about-section.css" />
+    <link rel="stylesheet" href="css/contact-section.css" />
+    <link rel="stylesheet" href="css/clients-section.css" />
+    <link rel="stylesheet" href="css/catigories.css" />
+    <link rel="stylesheet" href="css/web1.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="navbar-container">
+        <!-- Logo and Title -->
+        <div class="navbar-logo-title">
+          <div
+            class="navbar-logo"
+            style="
+              background: var(--cream-alpha-2);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 1.2rem;
+              color: var(--primary-brown);
+              font-weight: bold;
+            "
+          >
+            <img
+              src="images/logo.png"
+              alt="FurnINL Logo"
+              style="width: 50px; height: 50px; object-fit: contain"
+            />
+          </div>
+          <span class="navbar-title">FurnINL●</span>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="navbar-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li class="dropdown">
+            <a href="#categories" class="dropbtn">Categories</a>
+            <div class="dropdown-content">
+              <a href="Chairs.html">Chairs</a>
+              <a href="Tabels.html">Tables</a>
+              <a href="Sofas.html">Sofas</a>
+              <a href="index.html#offers">Best Offers</a>
+            </div>
+          </li>
+          <li><a href="index.html#clients">Clients</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+
+        <!-- Search and Icons -->
+        <div class="navbar-actions">
+          <div class="navbar-search-wrapper">
+            <input
+              type="text"
+              placeholder="Search furniture..."
+              class="navbar-search"
+            />
+            <span class="search-icon-inside"><i class="fa fa-search"></i></span>
+          </div>
+          <button
+            class="icon-btn cart-btn"
+            aria-label="Cart"
+            onclick="window.location.href='cart.html'"
+          >
+            <i class="fa fa-shopping-cart"></i>
+            <span class="cart-counter">0</span>
+          </button>
+          <button
+            class="icon-btn favorites-btn"
+            aria-label="Favorites"
+            onclick="window.location.href='favorites.html'"
+          >
+            <i class="fa fa-heart"></i>
+            <span class="favorites-counter">0</span>
+          </button>
+          <button class="icon-btn user-btn" aria-label="User" id="userMenuBtn">
+            <i class="fa fa-user"></i>
+          </button>
+          <div class="user-dropdown" id="userDropdown" style="display: none">
+            <a href="#account">My Account</a>
+            <a href="#logout">Log out</a>
+          </div>
+          <button
+            class="icon-btn theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle Theme"
+          >
+            <i class="fa fa-moon"></i>
+            <i class="fa fa-sun"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="product-page">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="page-content">
+          <h1 class="page-title">Chairs</h1>
+          <p class="page-subtitle">
+            Discover our premium collection of comfortable and stylish chairs for every space
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="page-content">
+        <!-- Products Section -->
+        <div class="products-section">
+          <div class="section-header">
+            <h2 class="section-title">Our Chair Collection</h2>
+          </div>
+          
+          <div class="products-grid">
+            <div class="products-container">
+            <div class="product-card" data-product-id="chair-1">
+              <div class="discount-badge">30% Off</div>
+              <div class="heart-icon">
+                <i class="far fa-heart"></i>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=280&h=280&fit=crop"
+                alt="Wing Chair"
+                class="product-image"
+              />
+              <div class="card-body p-0">
+                <p class="product-category">Chair</p>
+                <h5 class="product-name">Wing Chair</h5>
+                <div class="price-section">
+                  <span class="current-price">$55.00</span>
+                  <span class="original-price">$80.25</span>
+                </div>
+                <p class="quantity">1 PC</p>
+                <button class="add-btn">ADD</button>
+              </div>
+            </div>
+            <div class="product-card" data-product-id="chair-2">
+              <div class="discount-badge">30% Off</div>
+              <div class="heart-icon">
+                <i class="far fa-heart"></i>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1549497538-303791108f95?w=280&h=280&fit=crop"
+                alt="Wooden Chair"
+                class="product-image"
+              />
+              <div class="card-body p-0">
+                <p class="product-category">Chair</p>
+                <h5 class="product-name">Wooden Chair</h5>
+                <div class="price-section">
+                  <span class="current-price">$96.00</span>
+                  <span class="original-price">$98.25</span>
+                </div>
+                <p class="quantity">1 PC</p>
+                <button class="add-btn">ADD</button>
+              </div>
+            </div>
+            <div class="product-card" data-product-id="chair-3">
+              <div class="discount-badge">30% Off</div>
+              <div class="heart-icon">
+                <i class="far fa-heart"></i>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=280&h=280&fit=crop"
+                alt="Desk Chair"
+                class="product-image"
+              />
+              <div class="card-body p-0">
+                <p class="product-category">Chair</p>
+                <h5 class="product-name">Desk Chair</h5>
+                <div class="price-section">
+                  <span class="current-price">$41.00</span>
+                  <span class="original-price">$80.25</span>
+                </div>
+                <p class="quantity">2 PC</p>
+                <button class="add-btn">ADD</button>
+              </div>
+            </div>
+            <div class="product-card" data-product-id="chair-4">
+              <div class="discount-badge">30% Off</div>
+              <div class="heart-icon">
+                <i class="far fa-heart"></i>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=280&h=280&fit=crop"
+                alt="Arm Chair"
+                class="product-image"
+              />
+              <div class="card-body p-0">
+                <p class="product-category">Chair</p>
+                <h5 class="product-name">Arm Chair</h5>
+                <div class="price-section">
+                  <span class="current-price">$74.00</span>
+                  <span class="original-price">$80.25</span>
+                </div>
+                <p class="quantity">1 PC</p>
+                <button class="add-btn">ADD</button>
+              </div>
+            </div>
+            <div class="product-card" data-product-id="chair-5">
+              <div class="discount-badge">25% Off</div>
+              <div class="heart-icon">
+                <i class="far fa-heart"></i>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=280&h=280&fit=crop"
+                alt="Modern Chair"
+                class="product-image"
+              />
+              <div class="card-body p-0">
+                <p class="product-category">Chair</p>
+                <h5 class="product-name">Modern Chair</h5>
+                <div class="price-section">
+                  <span class="current-price">$89.00</span>
+                  <span class="original-price">$119.00</span>
+                </div>
+                <p class="quantity">1 PC</p>
+                <button class="add-btn">ADD</button>
+              </div>
+            </div>
+            <div class="product-card" data-product-id="chair-6">
+              <div class="discount-badge">35% Off</div>
+              <div class="heart-icon">
+                <i class="far fa-heart"></i>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=280&h=280&fit=crop"
+                alt="Lounge Chair"
+                class="product-image"
+              />
+              <div class="card-body p-0">
+                <p class="product-category">Chair</p>
+                <h5 class="product-name">Lounge Chair</h5>
+                <div class="price-section">
+                  <span class="current-price">$129.00</span>
+                  <span class="original-price">$198.00</span>
+                </div>
+                <p class="quantity">1 PC</p>
+                <button class="add-btn">ADD</button>
+              </div>
+            </div>
+            <div class="product-card" data-product-id="chair-7">
+              <div class="discount-badge">20% Off</div>
+              <div class="heart-icon">
+                <i class="far fa-heart"></i>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1493663284031-b7e3aaa4c4a8?w=280&h=280&fit=crop"
+                alt="Vintage Chair"
+                class="product-image"
+              />
+              <div class="card-body p-0">
+                <p class="product-category">Chair</p>
+                <h5 class="product-name">Vintage Chair</h5>
+                <div class="price-section">
+                  <span class="current-price">$95.00</span>
+                  <span class="original-price">$119.00</span>
+                </div>
+                <p class="quantity">1 PC</p>
+                <button class="add-btn">ADD</button>
+              </div>
+            </div>
+            <div class="product-card" data-product-id="chair-8">
+              <div class="discount-badge">40% Off</div>
+              <div class="heart-icon">
+                <i class="far fa-heart"></i>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=280&h=280&fit=crop"
+                alt="Office Chair"
+                class="product-image"
+              />
+              <div class="card-body p-0">
+                <p class="product-category">Chair</p>
+                <h5 class="product-name">Office Chair</h5>
+                <div class="price-section">
+                  <span class="current-price">$65.00</span>
+                  <span class="original-price">$108.00</span>
+                </div>
+                <p class="quantity">2 PC</p>
+                <button class="add-btn">ADD</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ========== Footer Start ========== -->
+    <footer class="footer">
+      <div class="footer-container">
+        <!-- Contact Info -->
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <ul>
+            <li>
+              <i class="fas fa-map-marker-alt"></i> 123 Furniture St, Cairo,
+              Egypt
+            </li>
+            <li><i class="fas fa-phone"></i> +20 100 555 7890</li>
+            <li><i class="fas fa-envelope"></i> support@furniturex.com</li>
+          </ul>
+          <p>Follow Us:</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li>Shipping & Delivery</li>
+            <li>Returns & Refunds</li>
+            <li>FAQs</li>
+            <li>Support</li>
+          </ul>
+        </div>
+
+        <!-- About the Company -->
+        <div class="footer-section">
+          <h3>About FurnitureX</h3>
+          <ul>
+            <li>Our Story</li>
+            <li>Careers</li>
+            <li>Privacy Policy</li>
+            <li>Terms of Service</li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-section">
+          <h3>Popular Categories</h3>
+          <ul>
+            <li>Sofas</li>
+            <li>Chairs</li>
+            <li>Tables</li>
+            <li>Lighting</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        <p>
+          © 2025 <span class="highlight">FurnitureX</span>. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+    <!-- ========== Footer End ========== -->
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/contact_us.js"></script>
+    <script src="js/catigories4.js"></script>
+    <script src="js/web1.js"></script>
+    <script src="js/web3.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/favorites.js"></script>
+  </body>
+</html>
