@@ -102,6 +102,8 @@ body {
   min-height: 100vh;
   color: var(--text-primary);
   font-size: 13px; /* Slightly reduced base font size */
+  width: 100%;
+  max-width: 100%;
 }
 
 /* HERO SLIDER SECTION */
@@ -371,15 +373,13 @@ body {
 @keyframes fadeUp {
   from {
     opacity: 0;
-      transform: translateX(100px);
+    transform: translateX(100px);
   }
   to {
     opacity: 1;
     transform: translateX(0);
   }
 }
-
-
 
 @keyframes bounce {
   0%,
@@ -453,4 +453,3 @@ nav,
 body.dark .slide-content {
   background: rgba(32, 23, 12, 0.85); /* <--- Change this value for dark mode */
 }
-

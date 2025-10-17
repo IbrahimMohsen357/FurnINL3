@@ -121,7 +121,7 @@ body::before {
   opacity: 0;
   transform: scale(0.8) translateY(20px);
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow-y: auto;
+  /* overflow-y: auto; */
   max-height: 100%;
   pointer-events: none;
   visibility: hidden;
@@ -149,7 +149,8 @@ body::before {
 }
 
 .form-content h2 {
-  margin-bottom: 30px;
+  margin-top: 40px;
+  margin-bottom: 10px;
   background: linear-gradient(135deg, #8b634a, #d2691e);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -421,4 +422,56 @@ body::before {
     font-size: 16px;
     min-height: 52px;
   }
+}
+
+/* تصغير خاص بنموذج التسجيل فقط */
+.form-container.signup-mode {
+  max-width: 400px; /* بدل 480px */
+  padding: 30px 25px; /* بدل 50px 40px */
+  min-height: 450px; /* بدل 580px */
+}
+
+.form-container.signup-mode .form-content h2 {
+  font-size: 26px; /* بدل 32px */
+  margin-bottom: 20px;
+}
+
+.form-container.signup-mode input {
+  padding: 12px 16px; /* بدل 18px 24px */
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+.form-container.signup-mode .form-btn {
+  padding: 12px 16px;
+  font-size: 15px;
+  min-height: 45px;
+  border-radius: 12px;
+}
+#signupForm {
+  overflow-y: auto;
+  max-height: 550px;
+  padding: 30px 10px 15px 10px;
+  padding-top: 50px; /* بدل 30px */
+  scrollbar-width: thin;
+  scrollbar-color: #c9a577 #f1f1f1;
+}
+
+/* تخصيص شريط التمرير (للكروم و إدج) */
+#signupForm::-webkit-scrollbar {
+  width: 8px;
+}
+
+#signupForm::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+#signupForm::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #c9a577, #8b634a);
+  border-radius: 10px;
+}
+
+#signupForm::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #d8b07a, #a07248);
 }
