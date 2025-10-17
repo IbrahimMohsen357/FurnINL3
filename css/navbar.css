@@ -86,8 +86,8 @@ nav.navbar-scrolled {
 }
 
 .navbar-logo {
-  display: flex;              /* 🔥 يخلي اللوجو يستخدم flexbox */
-  align-items: center;        /* توسيط عمودي */
+  display: flex;
+  align-items: center;
   justify-content: center;
   width: 38px;
   height: 38px;
