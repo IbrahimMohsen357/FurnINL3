@@ -1,17 +1,19 @@
-// Simple Slider Implementation with Auto-Scroll
-document.addEventListener("DOMContentLoaded", function () {
+// 🌟 SLIDER WITH AUTO-SCROLL
+document.addEventListener("DOMContentLoaded", () => {
   const sliderTrack = document.querySelector(".slider-track");
   const slides = document.querySelectorAll(".slide");
   const prevButton = document.querySelector(".slider-nav.prev");
   const nextButton = document.querySelector(".slider-nav.next");
   const dotsContainer = document.querySelector(".slider-dots");
 
+  if (!sliderTrack || !slides.length) return;
+
   let currentSlide = 0;
   const totalSlides = slides.length;
-  let autoScrollInterval = null;
-  const AUTO_SCROLL_DELAY = 5000; // 5 seconds
+  let autoScrollInterval;
+  const AUTO_SCROLL_DELAY = 5000; // 5s
 
-  // Create dots
+  // Create navigation dots
   slides.forEach((_, index) => {
     const dot = document.createElement("div");
     dot.className = "dot" + (index === 0 ? " active" : "");
@@ -25,25 +27,20 @@ document.addEventListener("DOMContentLoaded", function () {
   function triggerFadeUp(slideIdx) {
     slides.forEach((slide, idx) => {
       const content = slide.querySelector(".slide-content");
-      if (content) {
-        content.classList.remove("fade-up");
-        // Only add to the active slide
-        if (idx === slideIdx) {
-          // Force reflow to restart animation
-          void content.offsetWidth;
-          content.classList.add("fade-up");
-        }
+      if (!content) return;
+      content.classList.remove("fade-up");
+      if (idx === slideIdx) {
+        void content.offsetWidth; // restart animation
+        content.classList.add("fade-up");
       }
     });
   }
 
   function updateSlider() {
     sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
-    // Update dots
     document.querySelectorAll(".dot").forEach((dot, index) => {
       dot.classList.toggle("active", index === currentSlide);
     });
-    // Trigger fade-up animation
     triggerFadeUp(currentSlide);
   }
 
@@ -63,76 +60,96 @@ document.addEventListener("DOMContentLoaded", function () {
     updateSlider();
   }
 
-  // Auto-scroll logic
   function startAutoScroll() {
-    if (autoScrollInterval) clearInterval(autoScrollInterval);
-    autoScrollInterval = setInterval(() => {
-      nextSlide();
-    }, AUTO_SCROLL_DELAY);
+    clearInterval(autoScrollInterval);
+    autoScrollInterval = setInterval(nextSlide, AUTO_SCROLL_DELAY);
   }
+
   function resetAutoScroll() {
     startAutoScroll();
   }
 
-  // Event listeners
-  prevButton.addEventListener("click", () => {
+  prevButton?.addEventListener("click", () => {
     prevSlide();
     resetAutoScroll();
   });
-  nextButton.addEventListener("click", () => {
+
+  nextButton?.addEventListener("click", () => {
     nextSlide();
     resetAutoScroll();
   });
 
-  // Initialize
   updateSlider();
   startAutoScroll();
 });
 
-// Underline grow animation for navbar links on page load
-document.addEventListener("DOMContentLoaded", function () {
+
+// 🌈 NAVBAR LINK ANIMATION ON LOAD
+document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelectorAll(".navbar-links a");
-  navLinks.forEach((link) => link.classList.add("underline-grow"));
+  navLinks.forEach(link => link.classList.add("underline-grow"));
   setTimeout(() => {
-    navLinks.forEach((link) => link.classList.remove("underline-grow"));
+    navLinks.forEach(link => link.classList.remove("underline-grow"));
   }, 800);
 });
 
-// Theme toggle
-const themeToggle = document.querySelector(".theme-toggle");
-const body = document.body;
 
-themeToggle.addEventListener("click", () => {
-  body.classList.toggle("dark");
-  themeToggle.classList.toggle("sun-active");
+// 🌙 PERSISTENT DARK MODE
+document.addEventListener("DOMContentLoaded", () => {
+  const themeToggle = document.querySelector(".theme-toggle");
+  if (!themeToggle) return;
+
+  // Apply saved theme on load
+  const isDark = localStorage.getItem("darkMode") === "true";
+  document.body.classList.toggle("dark", isDark);
+  themeToggle.classList.toggle("sun-active", isDark);
+
+  // Update icon visibility
+  const updateIcons = () => {
+    const moon = themeToggle.querySelector(".fa-moon");
+    const sun = themeToggle.querySelector(".fa-sun");
+    if (moon && sun) {
+      moon.style.display = isDark ? "none" : "inline-block";
+      sun.style.display = isDark ? "inline-block" : "none";
+    }
+  };
+  updateIcons();
+
+  // Toggle theme on click
+  themeToggle.addEventListener("click", () => {
+    const nowDark = document.body.classList.toggle("dark");
+    themeToggle.classList.toggle("sun-active", nowDark);
+    localStorage.setItem("darkMode", nowDark);
+    updateIcons();
+  });
 });
 
-document.addEventListener('DOMContentLoaded', function() {
-  const userBtn = document.getElementById('userMenuBtn');
-  const userDropdown = document.getElementById('userDropdown');
 
-  userBtn.addEventListener('click', function(e) {
+// 👤 USER DROPDOWN MENU
+document.addEventListener("DOMContentLoaded", () => {
+  const userBtn = document.getElementById("userMenuBtn");
+  const userDropdown = document.getElementById("userDropdown");
+
+  if (!userBtn || !userDropdown) return;
+
+  userBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    const isOpen = userDropdown.style.display === 'block';
-    userDropdown.style.display = isOpen ? 'none' : 'block';
+    userDropdown.style.display = userDropdown.style.display === "block" ? "none" : "block";
   });
 
-  document.addEventListener('click', function(e) {
-    if (userDropdown.style.display === 'block') {
-      userDropdown.style.display = 'none';
+  document.addEventListener("click", () => {
+    if (userDropdown.style.display === "block") {
+      userDropdown.style.display = "none";
     }
   });
 
-  userDropdown.addEventListener('click', function(e) {
-    e.stopPropagation();
-  });
+  userDropdown.addEventListener("click", (e) => e.stopPropagation());
 });
 
-window.addEventListener('scroll', function() {
-  const nav = document.querySelector('nav');
-  if (window.scrollY > 10) {
-    nav.classList.add('navbar-scrolled');
-  } else {
-    nav.classList.remove('navbar-scrolled');
-  }
+
+// 📜 NAVBAR SCROLL EFFECT
+window.addEventListener("scroll", () => {
+  const nav = document.querySelector("nav");
+  if (!nav) return;
+  nav.classList.toggle("navbar-scrolled", window.scrollY > 10);
 });

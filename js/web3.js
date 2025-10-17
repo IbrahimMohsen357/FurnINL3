@@ -75,6 +75,22 @@ function handleLogin() {
     return;
   }
 
+  // Retrieve all registered users
+  const users = JSON.parse(localStorage.getItem("usersData")) || [];
+  const matchedUser = users.find(
+    (user) => user.email.toLowerCase() === email.toLowerCase()
+  );
+
+  if (!matchedUser) {
+    showNotification("No account found with this email. Please sign up first.", "error");
+    return;
+  }
+
+  if (matchedUser.password !== password) {
+    showNotification("Incorrect password. Please try again.", "error");
+    return;
+  }
+
   // Simulate login process
   const loginBtn = document.querySelector("#loginForm .form-btn");
   const originalText = loginBtn.innerHTML;
@@ -82,16 +98,17 @@ function handleLogin() {
   loginBtn.disabled = true;
 
   setTimeout(() => {
-    // Store user session
+    // Store session
     localStorage.setItem("userLoggedIn", "true");
-    localStorage.setItem("userEmail", email);
-    showNotification("Login successful! Welcome back!", "success");
+    localStorage.setItem("userEmail", matchedUser.email);
+    showNotification(`Welcome back, ${matchedUser.firstName}!`, "success");
 
     setTimeout(() => {
       window.location.href = "index.html";
     }, 1500);
   }, 2000);
 }
+
 
 function validateSignUp(event) {
   event.preventDefault();
@@ -119,31 +136,43 @@ function validateSignUp(event) {
     return false;
   }
 
-  // Phone validation
   const phonePattern = /^[\+]?[1-9][\d]{0,15}$/;
   if (!phonePattern.test(phone.replace(/\s/g, ""))) {
     showNotification("Please enter a valid phone number.", "error");
     return false;
   }
 
-  // Simulate registration process
+  // Get existing users
+  const users = JSON.parse(localStorage.getItem("usersData")) || [];
+
+  // Prevent duplicate email registration
+  const existingUser = users.find(
+    (user) => user.email.toLowerCase() === email.toLowerCase()
+  );
+  if (existingUser) {
+    showNotification("This email is already registered. Please log in instead.", "error");
+    return false;
+  }
+
+  // Simulate registration
   const signupBtn = document.querySelector("#signupForm .form-btn");
   const originalText = signupBtn.innerHTML;
-  signupBtn.innerHTML =
-    '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+  signupBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
   signupBtn.disabled = true;
 
   setTimeout(() => {
-    // Store user data
-    const userData = {
+    // Save new user
+    const newUser = {
       firstName,
       lastName,
       email,
+      password, // store plain for demo (not for production)
       phone,
       address,
       registeredAt: new Date().toISOString(),
     };
-    localStorage.setItem("userData", JSON.stringify(userData));
+    users.push(newUser);
+    localStorage.setItem("usersData", JSON.stringify(users));
     localStorage.setItem("userLoggedIn", "true");
     localStorage.setItem("userEmail", email);
 
@@ -153,12 +182,13 @@ function validateSignUp(event) {
     );
 
     setTimeout(() => {
-      window.location.href = "index.html";
+      window.location.href = "web3.html";
     }, 1500);
   }, 2000);
 
   return true;
 }
+
 
 // Notification system
 function showNotification(message, type = "info") {

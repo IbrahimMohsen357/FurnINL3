@@ -37,7 +37,7 @@
             <img
               src="images/logo.png"
               alt="FurnINL Logo"
-              style="width: 100%; height: 100%; object-fit: contain"
+              style="width: 50px; height: 50px; object-fit: contain"
               onerror="this.style.display='none'; this.parentElement.innerHTML='F';"
             />
           </div>
@@ -91,13 +91,12 @@
           </button>
           <div class="user-dropdown" id="userDropdown" style="display: none">
             <a href="web3.html">Login / Sign Up</a>
-            <a href="#account">My Account</a>
-            <a href="#logout">Log out</a>
+            <a href="account.html">My Account</a>
+            <a href="#logout" id="logoutBtn">Log out</a>
           </div>
           <button
             class="icon-btn theme-toggle"
-            id="themeToggle"
-            aria-label="Toggle Theme"
+            aria-label="Toggle Theme" data-setting="darkMode" id="darkModeToggle"
           >
             <i class="fa fa-moon"></i>
             <i class="fa fa-sun"></i>
@@ -270,7 +269,7 @@
 
           <div class="about-step-card" data-aos="fade-up" data-aos-delay="400">
             <span class="step-number">03</span>
-            <h3>Delivery and Setup</h3>
+            <h3>Delivery and Setup for you</h3>
             <p>
               Once you've selected your pieces, we’ll arrange a seamless
               delivery and setup process.
@@ -564,140 +563,156 @@
         </div>
       </div>
     </section>
-    <!-- Best Offers Section -->
-    <section class="offers-section" id="offers">
-      <div class="container">
-        <h2 class="section-title">Best Offers On Products</h2>
-        <p class="section-subtitle">
-          Discover amazing deals on our premium furniture collection
-        </p>
+<!-- Best Offers Section -->
+<section class="offers-section" id="offers">
+  <div class="container">
+    <h2 class="section-title">Best Offers On Products</h2>
+    <p class="section-subtitle">
+      Discover amazing deals on our premium furniture collection
+    </p>
 
-        <div class="offers-grid">
-          <!-- Main Offer (Left side with small boxes) -->
-          <div class="offer-card main-offer">
-            <button class="expand-btn" onclick="toggleExpand('main-offer')">
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="offer-content" id="main-offer">
-              <img
-                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=80&h=80&fit=crop"
-                alt="Chair & Sofa"
-                class="offer-image"
-              />
-              <div>
-                <p class="offer-discount">Up to 68% OFF</p>
-                <h4 class="offer-title">Chair & Sofa</h4>
-                <p class="offer-description">
-                  Transform your living space with our premium collection of
-                  chairs and sofas at unbeatable prices.
-                </p>
-              </div>
-            </div>
-            <!-- Small boxes inside main offer -->
-            <div class="category-grid expanded" id="main-categories">
-              <div class="category-item">
-                <img
-                  src="https://images.unsplash.com/photo-1549497538-303791108f95?w=50&h=50&fit=crop"
-                  alt="Chair"
-                />
-                <h6>Chair</h6>
-                <p class="discount-text">Up to 65% OFF</p>
-              </div>
-              <div class="category-item">
-                <img
-                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=50&h=50&fit=crop"
-                  alt="Sofa"
-                />
-                <h6>Sofa</h6>
-                <p class="discount-text">Up to 65% OFF</p>
-              </div>
-              <div class="category-item">
-                <img
-                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=50&h=50&fit=crop"
-                  alt="Sofa"
-                />
-                <h6>Sofa</h6>
-                <p class="discount-text">Up to 65% OFF</p>
-              </div>
-              <div class="category-item">
-                <img
-                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=50&h=50&fit=crop"
-                  alt="Sofa"
-                />
-                <h6>Sofa</h6>
-                <p class="discount-text">Up to 65% OFF</p>
-              </div>
+    <div class="offers-grid">
+      <!-- Main Offer (Left side with 6 small boxes) -->
+      <div class="offer-card main-offer">
+        <button class="expand-btn" onclick="toggleExpand('main-offer')">
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="offer-content" id="main-offer">
+          <img
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=80&h=80&fit=crop"
+            alt="Chair & Sofa"
+            class="offer-image"
+          />
+          <div>
+            <p class="offer-discount">Up to 68% OFF</p>
+            <h4 class="offer-title">Chair & Sofa Collection</h4>
+            <p class="offer-description">
+              Transform your living space with our premium collection of
+              chairs and sofas at unbeatable prices. Click on any category below to explore!
+            </p>
+          </div>
+        </div>
+        <!-- 6 Small boxes inside main offer -->
+        <div class="category-grid" id="main-categories">
+          <div class="category-item">
+            <img
+              src="https://images.unsplash.com/photo-1549497538-303791108f95?w=50&h=50&fit=crop"
+              alt="Office Chair"
+            />
+            <h6>Office Chair</h6>
+            <p class="discount-text">Up to 65% OFF</p>
+          </div>
+          <div class="category-item">
+            <img
+              src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=50&h=50&fit=crop"
+              alt="Luxury Sofa"
+            />
+            <h6>Luxury Sofa</h6>
+            <p class="discount-text">Up to 68% OFF</p>
+          </div>
+          <div class="category-item">
+            <img
+              src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=50&h=50&fit=crop"
+              alt="Dining Chair"
+            />
+            <h6>Dining Chair</h6>
+            <p class="discount-text">Up to 60% OFF</p>
+          </div>
+          <div class="category-item">
+            <img
+              src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=50&h=50&fit=crop"
+              alt="Corner Sofa"
+            />
+            <h6>Corner Sofa</h6>
+            <p class="discount-text">Up to 70% OFF</p>
+          </div>
+          <div class="category-item">
+            <img
+              src="https://images.unsplash.com/photo-1519947486511-46149fa0a254?w=50&h=50&fit=crop"
+              alt="Lounge Chair"
+            />
+            <h6>Lounge Chair</h6>
+            <p class="discount-text">Up to 55% OFF</p>
+          </div>
+          <div class="category-item">
+            <img
+              src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=50&h=50&fit=crop"
+              alt="Sectional Sofa"
+            />
+            <h6>Sectional Sofa</h6>
+            <p class="discount-text">Up to 72% OFF</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Offers (Right side) -->
+      <div class="secondary-offers">
+        <div class="offer-card">
+          <button class="expand-btn" onclick="toggleExpand('offer-2')">
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="offer-content" id="offer-2">
+            <img
+              src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=80&h=80&fit=crop"
+              alt="Premium Chairs"
+              class="offer-image"
+            />
+            <div>
+              <p class="offer-discount">Up to 55% OFF</p>
+              <h4 class="offer-title">Premium Chairs</h4>
+              <p class="offer-description">
+                Elevate your workspace with our ergonomic and stylish chair
+                collection. Perfect for home and office.
+              </p>
             </div>
           </div>
+        </div>
 
-          <!-- Secondary Offers (Right side) -->
-          <div class="secondary-offers">
-            <div class="offer-card">
-              <button class="expand-btn" onclick="toggleExpand('offer-2')">
-                <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="offer-content" id="offer-2">
-                <img
-                  src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=80&h=80&fit=crop"
-                  alt="Premium Chairs"
-                  class="offer-image"
-                />
-                <div>
-                  <p class="offer-discount">Up to 55% OFF</p>
-                  <h4 class="offer-title">Premium Chairs</h4>
-                  <p class="offer-description">
-                    Elevate your workspace with our ergonomic and stylish chair
-                    collection.
-                  </p>
-                </div>
-              </div>
+        <div class="offer-card">
+          <button class="expand-btn" onclick="toggleExpand('offer-3')">
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="offer-content" id="offer-3">
+            <img
+              src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=80&h=80&fit=crop"
+              alt="Luxury Sofas"
+              class="offer-image"
+            />
+            <div>
+              <p class="offer-discount">Up to 72% OFF</p>
+              <h4 class="offer-title">Luxury Sofas</h4>
+              <p class="offer-description">
+                Experience ultimate comfort with our handcrafted luxury sofa
+                collection. Limited time offer!
+              </p>
             </div>
+          </div>
+        </div>
 
-            <div class="offer-card">
-              <button class="expand-btn" onclick="toggleExpand('offer-3')">
-                <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="offer-content" id="offer-3">
-                <img
-                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=80&h=80&fit=crop"
-                  alt="Luxury Sofas"
-                  class="offer-image"
-                />
-                <div>
-                  <p class="offer-discount">Up to 72% OFF</p>
-                  <h4 class="offer-title">Luxury Sofas</h4>
-                  <p class="offer-description">
-                    Experience ultimate comfort with our handcrafted luxury sofa
-                    collection.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="offer-card">
-              <button class="expand-btn" onclick="toggleExpand('offer-4')">
-                <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="offer-content" id="offer-4">
-                <img
-                  src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=80&h=80&fit=crop"
-                  alt="Home Essentials"
-                  class="offer-image"
-                />
-                <div>
-                  <p class="offer-discount">Up to 45% OFF</p>
-                  <h4 class="offer-title">Home Essentials</h4>
-                  <p class="offer-description">
-                    Complete your home with our carefully curated furniture
-                    essentials.
-                  </p>
-                </div>
-              </div>
+        <div class="offer-card">
+          <button class="expand-btn" onclick="toggleExpand('offer-4')">
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="offer-content" id="offer-4">
+            <img
+              src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=80&h=80&fit=crop"
+              alt="Home Essentials"
+              class="offer-image"
+            />
+            <div>
+              <p class="offer-discount">Up to 45% OFF</p>
+              <h4 class="offer-title">Home Essentials</h4>
+              <p class="offer-description">
+                Complete your home with our carefully curated furniture
+                essentials at amazing prices.
+              </p>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
     <!-- ========== Footer Start ========== -->
     <footer class="footer">
       <div class="footer-container">

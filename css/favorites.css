@@ -194,6 +194,100 @@
     font-size: 2rem;
   }
 }
+/* 🌙 DARK MODE - FAVORITES PAGE */
+body.dark .favorites-page {
+  background: linear-gradient(135deg, #1a140e 0%, #2d2117 100%);
+  color: var(--text-primary);
+}
+
+/* Header */
+body.dark .favorites-title {
+  color: var(--gold);
+}
+
+body.dark .favorites-subtitle {
+  color: var(--text-light);
+}
+
+/* Grid & Items */
+body.dark .favorite-item {
+  background: #2c2217;
+  color: var(--text-primary);
+  border: 1px solid rgba(245, 222, 179, 0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+body.dark .favorite-item:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+body.dark .favorite-item-details h3 {
+  color: var(--text-primary);
+}
+
+body.dark .favorite-item-category {
+  color: var(--text-light);
+}
+
+body.dark .favorite-item-price {
+  color: var(--gold);
+}
+
+/* Buttons */
+body.dark .add-to-cart-btn {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--accent-brown) 100%);
+  color: #1a1107;
+}
+
+body.dark .add-to-cart-btn:hover {
+  box-shadow: 0 8px 20px rgba(230, 184, 106, 0.4);
+}
+
+body.dark .remove-favorite-btn {
+  background: linear-gradient(135deg, #ff6b6b, #c0392b);
+}
+
+body.dark .remove-favorite-btn:hover {
+  background: linear-gradient(135deg, #ff4757, #a83232);
+}
+
+/* Empty State */
+body.dark .favorites-empty {
+  background: #2c2217;
+  border: 1px solid rgba(245, 222, 179, 0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  color: var(--text-primary);
+}
+
+body.dark .favorites-empty i {
+  color: rgba(245, 222, 179, 0.4);
+}
+
+body.dark .favorites-empty h3 {
+  color: var(--text-primary);
+}
+
+body.dark .favorites-empty p {
+  color: rgba(245, 222, 179, 0.7);
+}
+
+/* Continue Shopping Button */
+body.dark .continue-shopping-btn {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--accent-brown) 100%);
+  color: #1a1107;
+}
+
+body.dark .continue-shopping-btn:hover {
+  box-shadow: 0 10px 25px rgba(230, 184, 106, 0.4);
+}
+
+/* Hover Transitions */
+body.dark .favorite-item,
+body.dark .add-to-cart-btn,
+body.dark .remove-favorite-btn,
+body.dark .continue-shopping-btn {
+  transition: all 0.3s ease;
+}
 
 @keyframes slideUp {
   from {

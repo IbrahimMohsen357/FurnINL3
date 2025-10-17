@@ -139,3 +139,126 @@ function initializeThemeToggle() {
 document.addEventListener("DOMContentLoaded", function () {
   initializeThemeToggle();
 });
+// Best Offers Section - Expand/Collapse Functionality
+
+function toggleExpand(offerId) {
+  const offerContent = document.getElementById(offerId);
+  const parentCard = offerContent.closest('.offer-card');
+  const expandBtn = parentCard.querySelector('.expand-btn');
+  const categoryGrid = parentCard.querySelector('.category-grid');
+  
+  // Toggle expanded class on the CARD itself (this makes the whole card grow)
+  parentCard.classList.toggle('expanded');
+  
+  // Rotate the button icon
+  expandBtn.classList.toggle('rotated');
+  
+  // Toggle category grid if it exists
+  if (categoryGrid) {
+    categoryGrid.classList.toggle('expanded');
+  }
+}
+
+// Category item click handler
+function handleCategoryClick(categoryName, discount) {
+  // Create a visual feedback
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    animation: fadeInOut 2s ease;
+    font-size: 1.2rem;
+    font-weight: 600;
+  `;
+  notification.textContent = `${categoryName} - ${discount}`;
+  document.body.appendChild(notification);
+  
+  // Add animation
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    }
+  `;
+  document.head.appendChild(style);
+  
+  // Remove notification after animation
+  setTimeout(() => {
+    notification.remove();
+    style.remove();
+  }, 2000);
+  
+  console.log(`Clicked on ${categoryName} with ${discount}`);
+}
+
+// Initialize category item click events
+document.addEventListener('DOMContentLoaded', function() {
+  const categoryItems = document.querySelectorAll('.category-item');
+  
+  categoryItems.forEach(item => {
+    item.addEventListener('click', function() {
+      const categoryName = this.querySelector('h6').textContent;
+      const discount = this.querySelector('.discount-text').textContent;
+      
+      // Add click animation
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = '';
+      }, 150);
+      
+      handleCategoryClick(categoryName, discount);
+    });
+  });
+  
+  // Add ripple effect to category items
+  categoryItems.forEach(item => {
+    item.addEventListener('mousedown', function(e) {
+      const ripple = document.createElement('span');
+      const rect = this.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      ripple.style.cssText = `
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        animation: ripple 0.6s ease-out;
+      `;
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      
+      this.style.position = 'relative';
+      this.appendChild(ripple);
+      
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+  
+  // Add ripple animation
+  const rippleStyle = document.createElement('style');
+  rippleStyle.textContent = `
+    @keyframes ripple {
+      to {
+        width: 200px;
+        height: 200px;
+        opacity: 0;
+      }
+    }
+  `;
+  document.head.appendChild(rippleStyle);
+});

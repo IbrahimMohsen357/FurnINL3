@@ -16,11 +16,13 @@ document.querySelectorAll('.heart-icon').forEach(heart => {
 
     document.querySelectorAll('.add-btn').forEach(btn => {
       btn.addEventListener('click', function() {
+         const originalHTML = this.innerHTML;
+         const originalBG = this.style.background;
         this.innerHTML = '<i class="fas fa-check"></i> ADDED';
         this.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
         setTimeout(() => {
-          this.innerHTML = 'ADD';
-          this.style.background = 'linear-gradient(135deg, var(--secondary-color), #34495e)';
+          this.innerHTML = originalHTML;
+          this.style.background = originalBG;
         }, 2000);
       });
     });
